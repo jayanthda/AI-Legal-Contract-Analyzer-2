@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Legal Contract Analysis</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<div class="container my-5">
+
+    <h1 class="text-center mb-5 fw-bold">
+    ⚖️AI Legal Contract Analyzer
+    </h1>
+
+    <p class="text-center text-muted mb-5">
+    AI-powered clause detection, risk assessment, compliance analysis, and legal insights.
+    </p>
+
+    <!-- Summary -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4>Summary</h4>
+        </div>
+        <div class="card-body">
+            <p>{{ summary }}</p>
+        </div>
+    </div>
+
+    <!-- Contract Details -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-secondary text-white">
+            <h4>Contract Details</h4>
+        </div>
+
+        <div class="card-body">
+
+            <h5>Parties</h5>
+            <p>{{ parties }}</p>
+
+            <h5>Important Dates</h5>
+            <p>{{ dates }}</p>
+
+            <h5>Payment Clause</h5>
+            <p>{{ payment }}</p>
+
+            <h5>Confidentiality</h5>
+            <p>{{ confidentiality }}</p>
+
+            <h5>Termination</h5>
+            <p>{{ termination }}</p>
+
+            <h5>Liability</h5>
+            <p>{{ liability }}</p>
+
+            <h5>Renewal</h5>
+            <p>{{ renewal }}</p>
+
+            <h5>Warranty</h5>
+            <p>{{ warranty }}</p>
+
+            <h5>Obligations</h5>
+            <p>{{ obligations }}</p>
+
+        </div>
+
+    </div>
+
+    <!-- Clause Detection -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-success text-white">
+            <h4>Clause Identification</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Clause</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% set clause_names = {
+                        "payment": "Payment Clause",
+                        "confidentiality": "Confidentiality Clause",
+                        "termination": "Termination Clause",
+                        "liability": "Liability Clause",
+                        "renewal": "Renewal Clause",
+                        "warranty": "Warranty Clause"
+                } %}
+
+                {% for clause, status in clauses.items() %}
+
+                <tr>
+
+                    <td>{{ clause_names.get(clause|lower, clause) }}</td>
+
+        
+                        <td>
+
+                            {% if status == "Present" %}
+
+                                <span class="badge bg-success">Present</span>
+
+                            {% elif status == "Partial" %}
+
+                                <span class="badge bg-warning text-dark">Partial</span>
+
+                            {% elif status == "Not Specified" %}
+
+                                <span class="badge bg-secondary">Not Specified</span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">{{ status }}</span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Risk Analysis -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-danger text-white">
+            <h4>Risk Analysis</h4>
+        </div>
+
+        <div class="card-body">
+
+            <h3>Risk Score : {{ risk.score }}/100</h3>
+
+            {% if risk.level == "LOW" %}
+                <span class="badge bg-success fs-5">LOW RISK</span>
+            {% elif risk.level == "MEDIUM" %}
+                <span class="badge bg-warning text-dark fs-5">MEDIUM RISK</span>
+            {% else %}
+                <span class="badge bg-danger fs-5">HIGH RISK</span>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- High Risk Statements -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-warning">
+            <h4>High Risk Statements</h4>
+        </div>
+
+        <div class="card-body">
+
+            {% if high_risk_statements %}
+
+                <ul>
+                {% for item in high_risk_statements %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>No high-risk statements detected.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Penalties -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-info text-white">
+            <h4>Penalties</h4>
+        </div>
+
+        <div class="card-body">
+
+            {% if penalties %}
+
+                <ul>
+                {% for item in penalties %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>No penalties found.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Compliance Issues -->
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-dark text-white">
+            <h4>Compliance Issues</h4>
+        </div>
+
+        <div class="card-body">
+
+            {% if compliance_issues %}
+
+                <ul>
+                {% for item in compliance_issues %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>No compliance issues found.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+<!-- Missing Clauses -->
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-secondary text-white">
+        <h4>Not Specified Clauses</h4>
+    </div>
+
+    <div class="card-body">
+
+        {% if missing %}
+
+            <ul>
+                {% for item in missing %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+        {% else %}
+
+            <p>No Not Specified clauses.</p>
+
+        {% endif %}
+
+    </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- DOWNLOAD REPORT -->
+    <!-- ========================= -->
+
+    <div class="text-center mb-4">
+
+        <a href="/export" class="btn btn-success btn-lg">
+
+            📥 Download PDF Report
+
+        </a>
+
+    </div>
+
+    <!-- Share Report -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-success text-white">
+            <h4>📤 Share Contract Report</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form id="shareForm">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Recipient Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="recipient"
+                        class="form-control"
+                        placeholder="example@gmail.com"
+                        required>
+
+                </div>
+
+                <button
+                    class="btn btn-success"
+                    type="submit">
+
+                    Share Report
+
+                </button>
+
+            </form>
+
+            <div
+                id="shareResult"
+                class="alert alert-info mt-3"
+                style="display:none;">
+            </div>
+
+        </div>
+
+    </div>
+
+    
+    <!-- ========================= -->
+    <!-- AI LEGAL CHAT -->
+    <!-- ========================= -->
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header bg-primary text-white">
+            <h4>💬 AI Legal Chat</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form id="chatForm">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="question"
+                        class="form-control"
+                        placeholder="Ask anything about this contract..."
+                        required>
+
+                    <button
+                        class="btn btn-primary"
+                        type="submit">
+                        Ask
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div
+                id="loading"
+                class="mt-3 text-primary"
+                style="display:none;">
+                Thinking...
+            </div>
+
+            <div
+                id="chatAnswer"
+                class="alert alert-light mt-3"
+                style="display:none;">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("chatForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const question = document.getElementById("question").value;
+
+    document.getElementById("loading").style.display = "block";
+    document.getElementById("chatAnswer").style.display = "none";
+
+    try{
+
+        const response = await fetch("/chat",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/x-www-form-urlencoded"
+            },
+
+            body:new URLSearchParams({
+                question:question
+            })
+
+        });
+
+        const data = await response.json();
+
+        document.getElementById("chatAnswer").innerHTML =
+            "<strong>Answer:</strong><br><br>" +
+            data.answer.replace(/\n/g,"<br>");
+
+        document.getElementById("chatAnswer").style.display = "block";
+
+    }
+    catch(error){
+
+        document.getElementById("chatAnswer").innerHTML =
+            "<strong>Error:</strong> Unable to get response.";
+
+        document.getElementById("chatAnswer").style.display = "block";
+
+    }
+
+    document.getElementById("loading").style.display = "none";
+
+});
+
+</script>
+<script>
+
+document.getElementById("shareForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const recipient = document.getElementById("recipient").value;
+
+    const result = document.getElementById("shareResult");
+
+    result.style.display = "block";
+    result.innerHTML = "Sharing report...";
+
+    try{
+
+        const response = await fetch("/share",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/x-www-form-urlencoded"
+            },
+
+            body:new URLSearchParams({
+                recipient: recipient
+            })
+
+        });
+
+        const data = await response.json();
+
+        result.innerHTML = data.message;
+
+    }
+    catch(error){
+
+        result.innerHTML = "❌ Failed to connect to the server.";
+
+    }
+
+});
+
+</script>
+</body>
+</html>
